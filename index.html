@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Agentic Robotics</title>
+<meta name="description" content="Open Agentic Robotics (OAR) is a community effort to build an open data collection for training and evaluating multimodal LLMs as robot use agents.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Open Agentic Robotics">
+<meta property="og:description" content="Open Agentic Robotics (OAR) is a community effort to build an open data collection for training and evaluating multimodal LLMs as robot use agents.">
+<meta property="og:url" content="https://open-agentic-robotics.github.io/">
+<meta property="og:image" content="https://open-agentic-robotics.github.io/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://open-agentic-robotics.github.io/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F4F7;--surface:#FFFFFF;--ink:#0E1626;--muted:#55607A;--line:#D3D9E4;--accent:#1B3FE0;--accent-ink:#FFFFFF;--tint:#E4E9FB;
+  --panel:#0E1626;--p-ink:#E8ECF4;--p-muted:#8E9AB5;--p-line:#27324F;--p-user:#E3B75E;--p-asst:#A3B4FF;--p-tool:#62D2AB;
+  --display:"IBM Plex Serif",Georgia,"Times New Roman",serif;--body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0A0F1A;--surface:#121A2B;--ink:#E8ECF4;--muted:#9AA6BE;--line:#26304A;--accent:#8FA5FF;--accent-ink:#0A0F1A;--tint:#18223D;--panel:#121A2B}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0A0F1A;--surface:#121A2B;--ink:#E8ECF4;--muted:#9AA6BE;--line:#26304A;--accent:#8FA5FF;--accent-ink:#0A0F1A;--tint:#18223D;--panel:#121A2B}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+code,pre,.mono{font-family:var(--mono)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.mark{display:flex;align-items:center;flex:none;border-radius:8px}
+.mark svg{display:block;width:34px;height:34px}
+.top nav{display:flex;gap:22px;margin-left:auto;overflow-x:auto;white-space:nowrap;min-width:0}
+.top nav a{font:500 13px/56px var(--mono);color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--accent)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Open Agentic Robotics, back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1B3FE0"/><circle cx="52" cy="12" r="5" fill="#62D2AB"/><rect x="8.5" y="23" width="13" height="20" rx="6.5" fill="none" stroke="#FFFFFF" stroke-width="4.4"/><path d="M25.5 43 L31.5 23 L37.5 43 M27.7 37 H35.3" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 43 V23 H50.5 C54.2 23 56.2 25 56.2 28.2 C56.2 31.4 54.2 33.4 50.5 33.4 H43 M50 33.4 L56 43" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#motivation">Motivation</a>
+      <a href="#contribute">Contribute</a>
+      <a href="#format">Data format</a>
+      <a href="#example">Example</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px;align-items:center;padding:64px 0 76px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 13px/1 var(--mono);color:var(--accent);margin-bottom:22px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.45;box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 0%,transparent)}50%{opacity:1;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 24%,transparent)}}
+.hero h1{font-size:min(3.3rem,4.6vw);line-height:1.1;letter-spacing:-.015em;white-space:nowrap}
+.lede{font-size:clamp(1.1rem,1.7vw,1.3rem);line-height:1.5;color:var(--muted);max-width:38ch;margin-top:22px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 20px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:600 15px/1 var(--body);text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.ghost:hover{background:var(--tint);filter:none}
+
+.traj{margin:0;background:var(--panel);color:var(--p-ink);border:1px solid var(--p-line);border-radius:10px;font:400 12px/1.5 var(--mono);overflow:hidden}
+.traj-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 16px;border-bottom:1px solid var(--p-line);color:var(--p-muted)}
+.traj-head b{color:var(--p-ink);font-weight:500}
+.traj-head .tag{margin-left:auto;border:1px solid var(--p-line);border-radius:99px;padding:2px 9px;font-size:11px}
+.grp{padding:12px 16px 14px;border-bottom:1px solid var(--p-line)}
+.grp-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-muted);margin-bottom:8px}
+.grp.target{background:color-mix(in srgb,var(--p-asst) 12%,transparent);box-shadow:inset 3px 0 0 var(--p-asst)}
+.grp.target .grp-label{color:var(--p-asst)}
+.grp.after .ev{opacity:.72}
+.evs{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:start;animation:ev-in .5s ease backwards}
+.ev .role.user{color:var(--p-user)}
+.ev .role.asst{color:var(--p-asst)}
+.ev .role.tool{color:var(--p-tool)}
+.ev .body{min-width:0;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--p-line);border-radius:4px;padding:1px 7px;font-size:11px;color:var(--p-muted)}
+.chip b{font-weight:500;color:var(--p-ink)}
+.traj-foot{display:flex;flex-wrap:wrap;gap:6px 14px;padding:12px 16px;color:var(--p-muted)}
+.traj-foot b{font-weight:500;color:var(--p-tool)}
+.ev:nth-child(1){animation-delay:.15s}.ev:nth-child(2){animation-delay:.45s}.ev:nth-child(3){animation-delay:.75s}
+.grp.target .ev{animation-delay:1.15s}.grp.after .ev{animation-delay:1.55s}
+@keyframes ev-in{from{opacity:0;transform:translateY(6px)}}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);gap:40px;padding:44px 0 56px}.hero h1{font-size:clamp(1.4rem,7.4vw,3.3rem)}.traj{max-width:460px}}
+@media (max-width:460px){.ev{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+<main id="top">
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Call for data is open</div>
+      <h1>Open Agentic Robotics</h1>
+      <p class="lede">An open, community-built data collection of agent trajectories for training multimodal LLMs as robot use agents.</p>
+      <div class="cta">
+        <a class="btn" href="#contribute">Join the collection</a>
+        <a class="btn ghost" href="https://huggingface.co/datasets/open-agentic-robotics/OpenAgenticRobotics-v0.1" target="_blank" rel="noopener" aria-label="v0.1 preview on Hugging Face"><span aria-hidden="true" style="font-size:1.25em;line-height:1;margin-right:8px">🤗</span>v0.1 preview</a>
+      </div>
+    </div>
+
+    <figure class="traj" aria-label="An OAR episode: a language model lifts a mug with a Franka arm">
+      <div class="traj-head"><span>episode</span><b>franka_lift_mug_001</b></div>
+      <div class="grp">
+        <div class="grp-label">Model input</div>
+        <ol class="evs">
+          <li class="ev"><span class="role user">user</span>
+            <div class="body">Lift the red mug 5 cm off the table.
+              <div class="chips"><span class="chip">wrist camera image</span><span class="chip">position <b>[0.42, -0.05, 0.10] m</b></span><span class="chip">gripper <b>0.08 m</b></span></div>
+            </div></li>
+          <li class="ev"><span class="role asst">assistant</span>
+            <div class="body">move_ee(x=0.42, y=-0.05, z=0.10, gripper_width=0.0)</div></li>
+          <li class="ev"><span class="role tool">tool</span>
+            <div class="body">Finger contact detected.
+              <div class="chips"><span class="chip">gripper <b>0.064 m</b></span></div>
+            </div></li>
+        </ol>
+      </div>
+      <div class="grp target">
+        <div class="grp-label">Training target</div>
+        <ol class="evs">
+          <li class="ev"><span class="role asst">assistant</span>
+            <div class="body">move_ee(x=0.42, y=-0.05, z=0.15, gripper_width=0.0)</div></li>
+        </ol>
+      </div>
+      <div class="grp after">
+        <div class="grp-label">Result of that action</div>
+        <ol class="evs">
+          <li class="ev"><span class="role tool">tool</span>
+            <div class="body"><div class="chips" style="margin-top:0"><span class="chip">wrist camera image</span><span class="chip">position <b>[0.42, -0.05, 0.15] m</b></span></div></div></li>
+        </ol>
+      </div>
+      <figcaption class="traj-foot"><span>result <b>success</b></span></figcaption>
+    </figure>
+  </section>
+</div>
+
+<style>
+.sec{border-top:1px solid var(--line);padding:64px 0;scroll-margin-top:56px}
+.sec .wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px 56px}
+.sec-label{font:500 13px/1.4 var(--mono);color:var(--muted);padding-top:8px}
+.sec-body{display:grid;gap:22px;min-width:0}
+.sec-body>p,.sec-body>ul,.sec-body>h3{max-width:66ch}
+.sec h2{font-size:clamp(1.55rem,2.8vw,2.1rem);line-height:1.18;letter-spacing:-.01em;max-width:26ch}
+.sec h3{font-size:1.15rem;line-height:1.3;margin-top:14px}
+.sec ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
+.sec code{font-size:.88em;background:var(--tint);border-radius:4px;padding:1px 5px}
+.kv{margin:0;border-top:1px solid var(--line)}
+.kv>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 24px;padding:13px 0;border-bottom:1px solid var(--line)}
+.kv dt{font:500 14px/1.6 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.kv dt code{background:none;padding:0;font-size:1em}
+.kv dd{margin:0;color:var(--muted)}
+.kv dd code{color:var(--ink)}
+.note{border-left:3px solid var(--accent);background:var(--tint);padding:14px 18px;border-radius:0 6px 6px 0;max-width:66ch}
+@media (max-width:820px){.sec{padding:48px 0}.sec .wrap{grid-template-columns:minmax(0,1fr)}.sec-label{padding-top:0}.kv>div{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sec-label">What is OAR</div>
+    <div class="sec-body">
+      <h2>A unified collection of open datasets for robot use agents</h2>
+      <p>Open Agentic Robotics (OAR) is a community effort to build an open data collection for training and evaluating multimodal LLMs as robot use agents.</p>
+      <p>In an OAR trajectory, the language model is the policy. It reads the task, looks at camera images and robot state, issues a command through a tool or code interface, receives the robot's feedback, and decides again. We gather these runs from many labs and store them in one open format, so that every recorded decision can become an LLM training sample.</p>
+      <h3>What the collection covers</h3>
+      <dl class="kv">
+        <div><dt>Domains</dt><dd>Real-world deployments and simulation rollouts.</dd></div>
+        <div><dt>Embodiments</dt><dd>Tabletop arms, bimanual arms, mobile manipulators, legged robots, and humanoids.</dd></div>
+        <div><dt>Tasks</dt><dd>Short manipulation and navigation steps through long, multi-step tasks that need replanning.</dd></div>
+        <div><dt>Interfaces</dt><dd>Poses, joint targets, waypoints, and motion code.</dd></div>
+        <div><dt>Outcomes</dt><dd>Successes, failures, and recoveries.</dd></div>
+      </dl>
+      <p>The current <a href="https://huggingface.co/datasets/open-agentic-robotics/OpenAgenticRobotics-v0.1" target="_blank" rel="noopener">v0.1 preview</a> brings together 26,877 trajectory records from 9 datasets, covering 744,651 agent turns with tool calls. The collection is growing, and we look forward to your contribution!</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tbl{overflow-x:auto;max-width:760px}
+.tbl table{border-collapse:collapse;width:100%;font-size:.95em}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:11px 20px 11px 0;border-bottom:1px solid var(--line)}
+.tbl thead th{font-weight:600}
+.tbl tbody th{font-weight:400;color:var(--muted);white-space:nowrap}
+</style>
+<section class="sec" id="motivation">
+  <div class="wrap">
+    <div class="sec-label">Motivation</div>
+    <div class="sec-body">
+      <h2>Open models need open robot agent data</h2>
+      <p>Frontier agents have shown strong capabilities in controlling robots (<a href="https://arxiv.org/abs/2611.26613v1" target="_blank" rel="noopener">AgentRoboCritic</a>). Most of that ability sits in proprietary models. On recent robot agent benchmarks such as <a href="https://www.embodied-first-exam.ai/leaderboard/" target="_blank" rel="noopener">Embodied-First-Exam</a>, open-source multimodal LLMs perform significantly worse, which points to a gap in open training data and infrastructure.</p>
+      <p>Agentic robot control asks for skills that standard vision-language data does not teach:</p>
+      <ul>
+        <li>Multi-turn, closed-loop reasoning across a whole episode</li>
+        <li>Grounding in images and robot state at every turn</li>
+        <li>Structured tool and API calls with exact arguments</li>
+        <li>Recovery when execution fails</li>
+      </ul>
+      <p>Community collections such as <a href="https://arxiv.org/abs/2310.08864" target="_blank" rel="noopener">Open X-Embodiment</a> and <a href="https://open-x-tactile.github.io/" target="_blank" rel="noopener">Open-X-Tactile</a> proved the value of pooling robot data across institutions. They were built to train visuomotor policies on state-action pairs. Their records do not carry the reasoning traces, tool interfaces, environment feedback, and multi-turn structure that LLM training needs. OAR is built for that purpose from the start.</p>
+      <div class="tbl"><table>
+        <thead><tr><td></td><th scope="col">Existing robot data collections</th><th scope="col">Open Agentic Robotics</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Built to train</th><td>Visuomotor policies</td><td>Multimodal LLM agents</td></tr>
+          <tr><th scope="row">One training sample</th><td>An observation and the action that followed</td><td>A conversation prefix and the model's next response</td></tr>
+        </tbody>
+      </table></div>
+      <p>Our aim is an open data foundation that lets anyone study embodied mid-training, post-training, and closed-loop robot control without relying only on proprietary APIs.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--line);max-width:760px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);font:500 14px/1.9 var(--mono);color:var(--accent)}
+.steps strong{display:block;font-weight:600}
+.steps span{color:var(--muted)}
+.mail{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+</style>
+<section class="sec" id="contribute">
+  <div class="wrap">
+    <div class="sec-label">Contributing guide</div>
+    <div class="sec-body">
+      <h2>Call for data</h2>
+      <p>We are collecting trajectories from LLM-based agents that control robots through low-level interfaces such as poses, joint targets, waypoints, or motion code, instead of high-level primitives.</p>
+      <p>We prioritize real-world data and successful trajectories. Simulation rollouts, failures, and recoveries are also welcome. We value diverse runs across embodiments, tasks, environments, control interfaces, and models, regardless of dataset size.</p>
+      <h3>How to submit</h3>
+      <ol class="steps">
+        <li><div><strong>Fill in the form or write to us</strong><span>Use the <a href="https://forms.gle/KFrzYd2ZsSHVAXEB9" target="_blank" rel="noopener">submission form</a>, or email <a class="mail" href="mailto:yiyangd@cs.cmu.edu">yiyangd@cs.cmu.edu</a> and tell us what you have.</span></div></li>
+        <li><div><strong>Send your logs as they are, or format them yourself</strong><span>We can convert native logs, JSONL, Parquet, chat transcripts, or tables with linked images or video. If you prefer to format the data directly, use <a href="#format">OAR v0.1</a>.</span></div></li>
+        <li><div><strong>State the license</strong><span>Give the license for the data and any separate media terms. We welcome <code>CC-BY-4.0</code> for new contributions and preserve existing source terms.</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="format">
+  <div class="wrap">
+    <div class="sec-label">Data format</div>
+    <div class="sec-body">
+      <h2>One rule for every trajectory</h2>
+      <p><strong>Make it easy to construct an LLM training sample from each recorded trajectory.</strong> Preserve the model's actual response and as much of its input as the log captured. Exact requests are ideal. If part of the prompt, history, or observation is missing, identify the gap.</p>
+      <h3>OAR v0.1 fields</h3>
+      <p>Store one episode per JSON object, either in its own file or on one line of a JSONL file.</p>
+      <dl class="kv">
+        <div><dt><code>format</code><br><code>format_version</code><br><code>episode_id</code></dt><dd>Use <code>"OAR"</code>, <code>"0.1.0"</code>, and a unique, stable episode ID.</dd></div>
+        <div><dt><code>source</code><br><code>recording_scope</code></dt><dd>Identify the source dataset, its revision when known, and the native episode ID. Use <code>complete_episode</code> for a full run or <code>episode_prefix</code> when the log ends early. An observed failure can still be a complete episode.</dd></div>
+        <div><dt><code>task</code><br><code>environment</code><br><code>actors</code></dt><dd>Give the instruction, domain (<code>real</code> or <code>sim</code>), robot, sensors, and acting model. Include simulator and model versions when known. Identify which actor issued each command and mark any human takeovers.</dd></div>
+        <div><dt><code>interface</code></dt><dd>Preserve the system prompt and the tool or action definitions given to the model. For numerical commands, document units, coordinate frame, axis order, absolute or relative targets, and gripper conventions.</dd></div>
+        <div><dt><code>trajectory</code></dt><dd>Keep the events in order. Give each an <code>event_id</code> and its recorded role (<code>user</code>, <code>assistant</code>, <code>tool</code>, or <code>system</code>). Use typed <code>content</code> blocks for text, images, and structured state. On assistant events, include <code>actor_id</code> and the actual response, including code or <code>tool_calls</code> with their arguments. Link each tool reply to its call with <code>tool_call_id</code> and include <code>execution_status</code> when known.</dd></div>
+        <div><dt><code>result</code><br><code>rights</code></dt><dd>Record the outcome, its source (such as an evaluator), and the termination reason when known. Use <code>unknown</code> for an unavailable outcome. Give the license for the data and any separate media terms.</dd></div>
+      </dl>
+      <h3>Recording guidelines</h3>
+      <ul>
+        <li><strong>Keep the model's decision boundaries.</strong> Five waypoints sent in one call are one decision. If execution stopped early, was clipped, or timed out, preserve the feedback the model received.</li>
+        <li><strong>Match observations to the acting model.</strong> For images, give the <code>sensor_id</code> and a resolvable <code>uri</code>. For video, identify the view and the frame or timestamp used on that turn. Put monitoring-only footage, evaluator scores, and hindsight labels in <code>extras</code>, <code>result</code>, or <code>annotations</code>, outside the model input.</li>
+        <li><strong>Record context and timing when available.</strong> Optional <code>context</code> on an assistant event describes its input history, with <code>fidelity</code> of <code>exact</code>, <code>reconstructed</code>, or <code>unknown</code>. Optional <code>t_ms</code> dates an event and <code>capture_t_ms</code> dates a sensor observation, in milliseconds relative to the documented clock origin. Omit unavailable times.</li>
+        <li><strong>A rationale is optional.</strong> If the source includes a model-emitted rationale, preserve it in an assistant <code>content</code> block with <code>type</code> set to <code>rationale</code>, its <code>text</code>, and its <code>origin</code> (for example, <code>source_reported</code>).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.code{background:var(--panel);color:var(--p-ink);border:1px solid var(--p-line);border-radius:10px;overflow:hidden}
+.code-head{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--p-line);font:400 13px/1.4 var(--mono);color:var(--p-muted)}
+.code pre{margin:0;padding:16px;max-height:520px;overflow:auto;font-size:13px;line-height:1.55;tab-size:2}
+.code .k{color:var(--p-asst)}.code .s{color:var(--p-user)}.code .n{color:var(--p-tool)}
+</style>
+<section class="sec" id="example">
+  <div class="wrap">
+    <div class="sec-label">Example</div>
+    <div class="sec-body">
+      <p>A Franka Research 3 closes its gripper around a mug, reads the finger separation after contact, and commands a 5 cm lift. Image paths are relative to the episode file.</p>
+      <div class="code">
+        <div class="code-head"><span>franka_lift_mug_001.json</span></div>
+<pre id="json" tabindex="0">{
+  "format": "OAR",
+  "format_version": "0.1.0",
+  "episode_id": "franka_lift_mug_001",
+  "recording_scope": "complete_episode",
+  "source": {"dataset": "oar_format_examples", "revision": "1", "native_episode_id": "franka_lift_mug_001", "collection_method": "scripted_illustration"},
+  "task": {
+    "name": "lift_mug",
+    "instruction": "Lift the red mug 5 cm off the table."
+  },
+  "environment": {
+    "domain": "sim",
+    "simulator": {"name": "illustrative_tabletop"},
+    "embodiment": {"name": "Franka Research 3", "type": "single_arm"},
+    "sensors": {
+      "wrist_rgb": {"modality": "rgb"},
+      "arm_state": {"modality": "proprioception"}
+    }
+  },
+  "actors": [
+    {"actor_id": "policy_0", "role": "policy", "kind": "model", "model": "example-mllm-v1"}
+  ],
+  "interface": {
+    "system_prompt": "Control the Franka arm using move_ee. Check the returned observation after each command.",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "move_ee",
+          "description": "Move the end-effector to absolute position [x, y, z] in meters in the robot base frame (+z up) and set gripper_width in meters (0.0 closes until contact). Orientation holds steady.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "x": {"type": "number"},
+              "y": {"type": "number"},
+              "z": {"type": "number"},
+              "gripper_width": {"type": "number"}
+            },
+            "required": ["x", "y", "z", "gripper_width"]
+          }
+        }
+      }
+    ]
+  },
+  "trajectory": [
+    {
+      "event_id": "e0",
+      "role": "user",
+      "content": [
+        {"type": "text", "text": "Lift the red mug 5 cm off the table."},
+        {"type": "image", "sensor_id": "wrist_rgb", "uri": "media/start_wrist.png"},
+        {"type": "state", "sensor_id": "arm_state", "data": {"xyz_m": [0.42, -0.05, 0.10], "gripper_width_m": 0.08}}
+      ]
+    },
+    {
+      "event_id": "e1",
+      "role": "assistant",
+      "actor_id": "policy_0",
+      "context": {"fidelity": "exact", "prefix_through": "e0"},
+      "tool_calls": [
+        {
+          "id": "call_1",
+          "type": "function",
+          "function": {
+            "name": "move_ee",
+            "arguments": {"x": 0.42, "y": -0.05, "z": 0.10, "gripper_width": 0.0}
+          }
+        }
+      ]
+    },
+    {
+      "event_id": "e2",
+      "role": "tool",
+      "tool_call_id": "call_1",
+      "execution_status": "ok",
+      "content": [
+        {"type": "text", "text": "Finger contact detected."},
+        {"type": "state", "sensor_id": "arm_state", "data": {"xyz_m": [0.42, -0.05, 0.10], "gripper_width_m": 0.064}}
+      ]
+    },
+    {
+      "event_id": "e3",
+      "role": "assistant",
+      "actor_id": "policy_0",
+      "context": {"fidelity": "exact", "prefix_through": "e2"},
+      "tool_calls": [
+        {
+          "id": "call_2",
+          "type": "function",
+          "function": {
+            "name": "move_ee",
+            "arguments": {"x": 0.42, "y": -0.05, "z": 0.15, "gripper_width": 0.0}
+          }
+        }
+      ]
+    },
+    {
+      "event_id": "e4",
+      "role": "tool",
+      "tool_call_id": "call_2",
+      "execution_status": "ok",
+      "content": [
+        {"type": "image", "sensor_id": "wrist_rgb", "uri": "media/held_wrist.png"},
+        {"type": "state", "sensor_id": "arm_state", "data": {"xyz_m": [0.42, -0.05, 0.15], "gripper_width_m": 0.064}}
+      ]
+    }
+  ],
+  "result": {
+    "outcome": "success",
+    "termination_reason": "goal_reached",
+    "origin": "scripted_illustration",
+    "evidence_event_ids": ["e4"]
+  },
+  "rights": {"license": "NOASSERTION"},
+  "annotations": [],
+  "tags": ["illustrative_example"],
+  "extras": {}
+}</pre>
+      </div>
+      <p>For the lift decision, the model receives the system prompt, the tool definition, and events <code>e0</code> through <code>e2</code>. The training target is the <code>move_ee</code> call in <code>e3</code>. The image in <code>e4</code> and the final success label become available only after that decision.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.addr{font:500 clamp(1.05rem,2.6vw,1.5rem)/1.3 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.foot{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font:400 13px/1.6 var(--mono)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+</style>
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="sec-label">Contact</div>
+    <div class="sec-body">
+      <p>Submit data through the form, or write to us with questions about the format and ideas for the collection.</p>
+      <div class="contact-row">
+        <a class="btn" href="https://forms.gle/KFrzYd2ZsSHVAXEB9" target="_blank" rel="noopener">Submission form</a>
+        <a class="btn ghost" href="mailto:yiyangd@cs.cmu.edu?subject=Open%20Agentic%20Robotics%20data%20contribution">Email us</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><span>Open Agentic Robotics</span><span>Announced December 2026</span></div>
+</footer>
+
+<script>
+(function(){
+  var pre=document.getElementById('json'),raw=pre.textContent;
+  var esc=raw.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  pre.innerHTML=esc.replace(/("(?:[^"\\]|\\.)*")(\s*:)?|(-?\b\d+(?:\.\d+)?\b)/g,function(m,str,colon,num){
+    if(str){return '<span class="'+(colon?'k':'s')+'">'+str+'</span>'+(colon||'');}
+    return '<span class="n">'+num+'</span>';
+  });
+})();
+</script>
+</body>
+</html>
