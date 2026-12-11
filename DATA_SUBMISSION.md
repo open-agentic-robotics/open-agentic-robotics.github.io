@@ -10,7 +10,7 @@ We are collecting agent trajectories from LLM-based agents controlling robots vi
 
 ## How to submit
 
-Contact us at `yiyangd@cs.cmu.edu` or fill in [this form](https://forms.gle/KFrzYd2ZsSHVAXEB9). It would be great if you could prepare your data in the following format!
+Contact us at `yiyangd@cs.cmu.edu` or fill in [this form](https://forms.gle/KFrzYd2ZsSHVAXEB9). Send a dataset link or one representative episode with its media. Native logs are welcome.
 
 ## Data format
 
@@ -29,7 +29,7 @@ If you prefer to format your data directly, store one episode per JSON object, e
 | `trajectory` | Keep the events in order. Give each an `event_id` and its recorded role (`user`, `assistant`, `tool`, or `system`). Use typed `content` blocks for text, images, and structured state. On assistant events, include `actor_id` and the actual response, including code or `tool_calls` with their arguments. Link each tool reply to its call with `tool_call_id` and include `execution_status` when known. |
 | `result`, `rights` | Record the outcome, its source (such as an evaluator), and the termination reason when known. Use `unknown` for an unavailable outcome. Give the license for the data and any separate media terms. We welcome `CC-BY-4.0` for new contributions and preserve existing source terms. |
 
-- **Keep the model's decision boundaries.** Everything sent in one call is one decision, whether that is a single pose, several waypoints, or a block of motion code. If execution stopped early, was clipped, or timed out, preserve the feedback the model received.
+- **Keep the model's decision boundaries.** Treat each assistant response as one decision, including any tool calls, waypoints, or motion code it contains. If execution stopped early, was clipped, or timed out, preserve the feedback the model received.
 - **Document the coordinate convention.** For numerical motion commands, state whether targets are absolute or relative when known. For relative targets, identify what the offset is measured from. If you can't verify that the agent received the convention before a call, you may tag that call with `prior_coordinate_convention_unverified`. The tag is optional, and we can add it during conversion.
 - **Match observations to the acting model.** For images, give the `sensor_id` and a resolvable `uri`. For video, identify the view and frame or timestamp used on that turn. Put monitoring-only footage, evaluator scores, and hindsight labels in `extras`, `result`, or `annotations`, outside the model input.
 - **Record context and timing when available.** Optional `context` on an assistant event describes its input history, with `fidelity` of `exact`, `reconstructed`, or `unknown`. Optional `t_ms` dates an event and `capture_t_ms` dates a sensor observation, in milliseconds relative to the documented clock origin. Omit unavailable times.
