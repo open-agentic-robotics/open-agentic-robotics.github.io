@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5J3MNC4Z"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examples · Open Agentic Robotics</title>
+<meta name="description" content="Browse example episodes from the Open Agentic Robotics collection: camera observations, the full message trajectory, and per-turn charts.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F2F4F7;--surface:#FFFFFF;--ink:#0E1626;--muted:#55607A;--line:#D3D9E4;--accent:#1B3FE0;--accent-ink:#FFFFFF;--tint:#E4E9FB;--user:#8A5A00;--tool:#0B7A5B;--stage:#05080F;
+  --display:"IBM Plex Serif",Georgia,"Times New Roman",serif;--body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0A0F1A;--surface:#121A2B;--ink:#E8ECF4;--muted:#9AA6BE;--line:#26304A;--accent:#8FA5FF;--accent-ink:#0A0F1A;--tint:#18223D;--user:#E3B75E;--tool:#62D2AB}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0A0F1A;--surface:#121A2B;--ink:#E8ECF4;--muted:#9AA6BE;--line:#26304A;--accent:#8FA5FF;--accent-ink:#0A0F1A;--tint:#18223D;--user:#E3B75E;--tool:#62D2AB}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+code,pre,.mono{font-family:var(--mono)}
+.wrap{max-width:1440px;margin:0 auto;padding:0 24px}
+.narrow{max-width:900px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.mark{display:flex;flex:none;border-radius:8px}
+.mark svg{display:block;width:34px;height:34px}
+.top nav{display:flex;gap:22px;margin-left:auto}
+.top nav a{font:500 13px/56px var(--mono);color:var(--muted);text-decoration:none}
+.top nav a:hover,.top nav a[aria-current]{color:var(--accent)}
+.status{padding:48px 0;font:400 14px/1.5 var(--mono);color:var(--muted)}
+.status.err{color:var(--ink)}
+/* dataset list */
+.list{padding:44px 0 80px}
+.list h1{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15}
+.list>p{color:var(--muted);margin:12px 0 28px;max-width:66ch}
+.ds{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:10px;overflow:hidden}
+.ds summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:14px 18px;cursor:pointer;list-style:none}
+.ds summary::-webkit-details-marker{display:none}
+.ds summary::before{content:"+";font:500 15px/1 var(--mono);color:var(--accent);width:10px}
+.ds[open] summary::before{content:"−"}
+.ds .name{font:500 15px/1.4 var(--mono)}
+.ds .meta{font-size:.86rem;color:var(--muted)}
+.ds .n{margin-left:auto;font:400 13px/1.4 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.ds .body{border-top:1px solid var(--line);padding:6px 18px 12px}
+.ds .body p{font:400 13px/1.5 var(--mono);color:var(--muted);padding:10px 0}
+.eps{list-style:none;margin:0;padding:0}
+.eps a{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto;gap:14px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);font:400 13px/1.4 var(--mono)}
+.eps li:first-child a{border-top:0}
+.eps a:hover .id{color:var(--accent);text-decoration:underline}
+.eps .k,.eps .ev{color:var(--muted);font-variant-numeric:tabular-nums}
+.eps .id{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:1px 9px;font:500 12px/1.5 var(--mono);color:var(--muted);white-space:nowrap}
+.pill.success{color:var(--tool);border-color:color-mix(in srgb,var(--tool) 45%,var(--line))}
+.pill.failure{color:#B4342A;border-color:color-mix(in srgb,#B4342A 45%,var(--line))}
+/* trace */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:18px 0 8px;font:400 13px/1.4 var(--mono);color:var(--muted)}
+.crumbs .nav{margin-left:auto;display:flex;gap:14px}
+.head{padding:4px 0 18px}
+.head h1{font-size:clamp(1.25rem,2.2vw,1.7rem);line-height:1.2;max-width:60ch}
+.head .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.trace{display:grid;grid-template-columns:380px minmax(0,1fr) 250px;gap:20px;align-items:start;padding-bottom:80px}
+.left,.right{position:sticky;top:72px;max-height:calc(100vh - 88px);overflow-y:auto;display:grid;gap:12px;align-content:start}
+.stage{position:relative;background:var(--stage);border-radius:8px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+.stage img{max-width:100%;max-height:100%;display:block}
+.stage .none{color:#8E9AB5;font:400 13px/1.4 var(--mono)}
+.cap{font:400 12px/1.4 var(--mono);color:var(--muted)}
+.strip{display:flex;flex-wrap:wrap;gap:6px}
+.strip button{padding:0;border:2px solid transparent;border-radius:5px;background:var(--stage);cursor:pointer;line-height:0}
+.strip button[aria-pressed="true"]{border-color:var(--accent)}
+.strip img{width:66px;height:50px;object-fit:cover;border-radius:3px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.metrics{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;font-size:.86rem}
+.metrics dt{color:var(--muted)}
+.metrics dd{margin:0;text-align:right;font:400 13px/1.6 var(--mono);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.events{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.ev{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;padding:12px 14px 12px 11px;border-top:1px solid var(--line);border-left:3px solid transparent;cursor:pointer}
+.ev:first-child{border-top:0}
+.ev.cur{border-left-color:var(--accent);background:color-mix(in srgb,var(--tint) 55%,var(--surface))}
+.ev .who{font:500 11px/1.7 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.ev .who small{display:block;font:400 11px/1.5 var(--mono);letter-spacing:0;text-transform:none;color:var(--muted);overflow-wrap:anywhere}
+.who.user{color:var(--user)}.who.assistant{color:var(--accent)}.who.tool{color:var(--tool)}.who.system{color:var(--muted)}
+.blk{min-width:0;display:grid;gap:8px}
+.txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}
+.txt.mono,.call pre{font:400 12.5px/1.55 var(--mono)}
+.txt.why{color:var(--muted);font-style:italic}
+.call{border:1px solid var(--line);border-radius:6px;background:var(--paper);overflow:hidden}
+.call b{display:block;padding:6px 10px;font:500 12.5px/1.5 var(--mono);border-bottom:1px solid var(--line)}
+.call pre{margin:0;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.more{font:500 12px/1 var(--mono);color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer;justify-self:start}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs figure{margin:0}
+.thumbs img{display:block;width:150px;height:112px;object-fit:cover;border-radius:5px;background:var(--line);cursor:zoom-in}
+.thumbs figcaption{font:400 11px/1.5 var(--mono);color:var(--muted)}
+.sentinel{padding:16px;text-align:center;font:400 12px/1.4 var(--mono);color:var(--muted)}
+.chart h2{font:500 12px/1.4 var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+.chart h2 b{font-weight:500;color:var(--ink)}
+.chart svg{display:block;width:100%;height:64px;margin-top:8px}
+.chart rect{fill:var(--accent);opacity:.75;cursor:pointer}
+.chart rect:hover{opacity:1}
+.chart .axis{display:flex;justify-content:space-between;font:400 10.5px/1.4 var(--mono);color:var(--muted);margin-top:3px}
+@media (max-width:1180px){.trace{grid-template-columns:320px minmax(0,1fr)}.right{display:none}}
+@media (max-width:760px){.trace{grid-template-columns:minmax(0,1fr)}.left{position:static;max-height:none}.ev{grid-template-columns:minmax(0,1fr);gap:4px}.eps a{grid-template-columns:22px minmax(0,1fr) auto}.eps .ev{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="../" aria-label="Open Agentic Robotics home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1B3FE0"/><circle cx="52" cy="12" r="5" fill="#62D2AB"/><rect x="8.5" y="23" width="13" height="20" rx="6.5" fill="none" stroke="#FFFFFF" stroke-width="4.4"/><path d="M25.5 43 L31.5 23 L37.5 43 M27.7 37 H35.3" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M43 43 V23 H50.5 C54.2 23 56.2 25 56.2 28.2 C56.2 31.4 54.2 33.4 50.5 33.4 H43 M50 33.4 L56 43" fill="none" stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <nav aria-label="Site"><a href="../">Home</a><a href="./" aria-current="page" id="nav-ex">Examples</a></nav>
+  </div>
+</header>
+<main class="wrap" id="app"><p class="status">Loading…</p></main>
+<script>
+// The one setting: which Hugging Face dataset repository to show. Any repository in the same OAR layout works.
+// It can also be overridden in the address: ?repo=owner/name&rev=branch-or-commit
+const DEFAULT_REPO = 'open-agentic-robotics/OpenAgenticRobotics-v0.1';
+const DEFAULT_REV = 'main';
+const FIRST_N = 10;
+
+const Q = new URLSearchParams(location.search);
+const REPO = Q.get('repo') || DEFAULT_REPO, REV = Q.get('rev') || DEFAULT_REV;
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const HUB = (LOCAL && Q.get('hub')) || 'https://huggingface.co';
+const BASE = HUB + '/datasets/' + REPO + '/resolve/' + REV + '/';
+const app = document.getElementById('app');
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const fmt = n => Number(n).toLocaleString('en-US');
+function href(params) {
+  const p = new URLSearchParams();
+  for (const k of ['repo', 'rev', 'hub']) if (Q.get(k)) p.set(k, Q.get(k));
+  for (const k in params) p.set(k, params[k]);
+  const s = p.toString(); return s ? '?' + s : location.pathname;
+}
+function status(msg, err) { app.textContent = ''; app.appendChild(el('p', 'status' + (err ? ' err' : ''), msg)); }
+function join(parts) { let n = 0; for (const p of parts) n += p.length; const u = new Uint8Array(n); let o = 0; for (const p of parts) { u.set(p, o); o += p.length; } return new TextDecoder().decode(u); }
+
+// Reads chosen lines from the start of a gzipped JSONL file and stops as soon as the last one is complete.
+async function readLines(path, want, onProgress) {
+  const last = Math.max(...want), ctl = new AbortController(); let net = 0;
+  const r = await fetch(BASE + path, { signal: ctl.signal });
+  if (!r.ok) throw new Error(path + ' returned ' + r.status);
+  const counted = r.body.pipeThrough(new TransformStream({ transform(c, k) { net += c.length; k.enqueue(c); } }));
+  const rd = counted.pipeThrough(new DecompressionStream('gzip')).getReader();
+  const out = new Map(); let idx = 0, parts = [], stop = false;
+  while (!stop) {
+    const { done, value } = await rd.read(); if (done) break;
+    let s = 0;
+    for (let i = 0; i < value.length; i++) if (value[i] === 10) {
+      if (want.has(idx)) { parts.push(value.slice(s, i)); out.set(idx, join(parts)); }
+      parts = []; idx++; s = i + 1;
+      if (idx > last) { stop = true; break; }
+    }
+    if (!stop && want.has(idx) && s < value.length) parts.push(value.slice(s));
+    if (onProgress) onProgress(net);
+  }
+  if (!stop && parts.length && want.has(idx)) out.set(idx, join(parts));
+  try { ctl.abort(); } catch (e) {}
+  return out;
+}
+const firstN = new Set(Array.from({ length: FIRST_N }, (_, i) => i));
+async function catalog(src) {
+  const m = await readLines('sources/' + src + '/catalog.jsonl.gz', firstN);
+  return [...m.keys()].sort((a, b) => a - b).map(k => JSON.parse(m.get(k)));
+}
+
+// ---------- dataset list ----------
+async function listView() {
+  status('Reading the dataset list from Hugging Face…');
+  const r = await fetch(BASE + 'manifest.json'); if (!r.ok) throw new Error('manifest.json returned ' + r.status);
+  const m = await r.json(); app.textContent = '';
+  const box = el('div', 'list narrow'); app.appendChild(box);
+  box.appendChild(el('h1', '', 'Examples'));
+  const p = el('p'); p.append('The first ' + FIRST_N + ' episodes of each dataset in ');
+  const a = el('a', '', REPO); a.href = 'https://huggingface.co/datasets/' + REPO; a.target = '_blank'; a.rel = 'noopener';
+  p.append(a, ', read directly from Hugging Face.'); box.appendChild(p);
+  for (const [name, s] of Object.entries(m.sources || {})) {
+    const d = el('details', 'ds'), sum = el('summary');
+    sum.appendChild(el('span', 'name', name));
+    const lic = s.rights && s.rights.license && s.rights.license !== 'NOASSERTION' ? s.rights.license : '';
+    sum.appendChild(el('span', 'meta', [s.upstream, lic].filter(Boolean).join(' · ')));
+    if (s.records != null) sum.appendChild(el('span', 'n', fmt(s.records) + ' episodes'));
+    const body = el('div', 'body'); d.append(sum, body); box.appendChild(d);
+    let loaded = false;
+    d.addEventListener('toggle', async () => {
+      if (!d.open || loaded) return; loaded = true;
+      body.appendChild(el('p', '', 'Reading the catalog…'));
+      try {
+        const rows = await catalog(name); body.textContent = '';
+        const ul = el('ul', 'eps');
+        rows.forEach((c, k) => {
+          const li = el('li'), l = el('a'); l.href = href({ source: name, episode: c.episode_id });
+          l.append(el('span', 'k', String(k + 1)), el('span', 'id', c.episode_id), el('span', 'ev', fmt(c.trajectory_events) + ' events'), el('span', 'pill ' + (c.outcome || ''), c.outcome || 'unknown'));
+          li.appendChild(l); ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      } catch (e) { loaded = false; body.textContent = ''; body.appendChild(el('p', '', 'Could not read this dataset: ' + e.message)); }
+    });
+  }
+}
+
+// ---------- one episode ----------
+async function traceView(src, id) {
+  status('Reading the catalog of ' + src + '…');
+  const cat = await catalog(src);
+  const k = cat.findIndex(c => c.episode_id === id);
+  if (k < 0) throw new Error('This episode is not among the first ' + FIRST_N + ' of ' + src + '.');
+  const c = cat[k], line = cat.slice(0, k).filter(x => x.episode_file === c.episode_file).length;
+  const got = await readLines('sources/' + src + '/' + c.episode_file, new Set([line]), net => status('Reading episode ' + (k + 1) + ' of ' + src + ' from Hugging Face: ' + (net / 1e6).toFixed(1) + ' MB'));
+  const ep = JSON.parse(got.get(line));
+  if (ep.episode_id !== id) throw new Error('The catalog and the episode file of ' + src + ' are in a different order.');
+  render(ep, src, cat, k);
+}
+
+function render(ep, src, cat, k) {
+  const E = ep.trajectory || [], caps = (ep.extras && ep.extras.capture_catalog) || {};
+  const isImg = b => b && b.type === 'image' && b.uri && b.offset != null && b.length != null;
+  // images of each event: its own image blocks, plus frames a tool result points to in the capture catalog
+  const IM = E.map(e => {
+    const a = (e.content || []).filter(isImg).slice();
+    for (const rc of e.source_robot_calls || []) if (rc && rc.capture_index != null && caps[rc.capture_index]) for (const b of caps[rc.capture_index].observations || []) if (isImg(b)) a.push(b);
+    return a;
+  });
+  const lastImg = []; let li = -1; IM.forEach((a, i) => { if (a.length) li = i; lastImg[i] = li; });
+  const callName = {}; E.forEach(e => (e.tool_calls || []).forEach(c => { if (c.id) callName[c.id] = (c.function && c.function.name) || c.name; }));
+  const t0 = (E.find(e => e.t_ms != null) || {}).t_ms;
+  const clock = ms => { const s = Math.max(0, Math.round((ms - t0) / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+
+  // image loading: one byte-range request per image, cached
+  const cache = new Map(), mime = { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', gif: 'image/gif' };
+  let active = 0; const queue = [];
+  function pump() { while (active < 4 && queue.length) { active++; queue.shift()().finally(() => { active--; pump(); }); } }
+  function blobUrl(b) {
+    if (!cache.has(b.uri)) cache.set(b.uri, new Promise((res, rej) => {
+      queue.push(async () => {
+        try {
+          const tar = b.uri.split('#')[0], ext = b.uri.split('.').pop().toLowerCase();
+          const r = await fetch(BASE + 'sources/' + src + '/' + tar, { headers: { Range: 'bytes=' + b.offset + '-' + (b.offset + b.length - 1) } });
+          if (r.status !== 206) throw new Error('range request returned ' + r.status);
+          res(URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: mime[ext] || 'application/octet-stream' })));
+        } catch (e) { rej(e); }
+      }); pump();
+    }));
+    return cache.get(b.uri);
+  }
+  const lazy = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { lazy.unobserve(x.target); blobUrl(x.target._b).then(u => { x.target.src = u; }, () => { x.target.alt = 'image could not be loaded'; }); } }), { rootMargin: '300px' });
+
+  app.textContent = '';
+  // header
+  const cr = el('div', 'crumbs'); const a0 = el('a', '', 'Examples'); a0.href = href({});
+  cr.append(a0, el('span', '', '/'), el('span', '', src), el('span', '', '/'), el('span', '', 'Episode ' + (k + 1) + ' of ' + cat.length));
+  const nv = el('span', 'nav');
+  if (k > 0) { const p = el('a', '', '← Previous'); p.href = href({ source: src, episode: cat[k - 1].episode_id }); nv.appendChild(p); }
+  if (k < cat.length - 1) { const n = el('a', '', 'Next →'); n.href = href({ source: src, episode: cat[k + 1].episode_id }); nv.appendChild(n); }
+  cr.appendChild(nv); app.appendChild(cr);
+  const task = ep.task || {}, env = ep.environment || {}, actors = ep.actors || [], res = ep.result || {};
+  const instr = String(task.instruction || task.name || ep.episode_id);
+  const line1 = instr.split('\n').map(x => x.replace(/^#+\s*/, '').trim()).find(Boolean) || String(ep.episode_id);
+  const title = line1.slice(0, 140) + (line1.length > 140 ? '…' : '');
+  const hd = el('div', 'head'); hd.appendChild(el('h1', '', title));
+  const pills = el('div', 'pills'); const outcome = typeof res.outcome === 'string' ? res.outcome : 'unknown';
+  const models = [...new Set(actors.map(a => a.model).filter(Boolean))];
+  const robot = env.embodiment && env.embodiment.name, sim = env.simulator && env.simulator.name;
+  [[outcome, outcome], [env.domain], [robot], [sim], ...models.map(m => [m]), [ep.episode_id]].forEach(([t, cls]) => { if (t) pills.appendChild(el('span', 'pill ' + (cls || ''), t)); });
+  hd.appendChild(pills); app.appendChild(hd);
+
+  const grid = el('div', 'trace'), left = el('aside', 'left'), mid = el('section', 'mid'), right = el('aside', 'right');
+  grid.append(left, mid, right); app.appendChild(grid);
+
+  // left: current observation and metrics
+  const stage = el('div', 'stage'), cap = el('div', 'cap'), strip = el('div', 'strip'); left.append(stage, cap, strip);
+  const nAsst = E.filter(e => e.role === 'assistant').length, nCalls = E.reduce((s, e) => s + (e.tool_calls || []).length, 0), nImg = IM.reduce((s, a) => s + a.length, 0);
+  const tools = {}; E.forEach(e => (e.tool_calls || []).forEach(c => { const n = (c.function && c.function.name) || c.name || '?'; tools[n] = (tools[n] || 0) + 1; }));
+  const tl = E.filter(e => e.t_ms != null), dur = tl.length > 1 ? tl[tl.length - 1].t_ms - tl[0].t_ms : null;
+  const dl = el('dl', 'metrics card');
+  const row = (a, b) => { if (b == null || b === '') return; dl.append(el('dt', '', a), el('dd', '', String(b))); };
+  row('Events', fmt(E.length)); row('Assistant turns', fmt(nAsst)); row('Tool calls', fmt(nCalls)); row('Images', fmt(nImg));
+  row('Tools used', Object.keys(tools).length || null);
+  row('Most used tool', Object.keys(tools).sort((a, b) => tools[b] - tools[a])[0]);
+  if (dur != null) row('Recorded time', Math.floor(dur / 60000) + 'm ' + Math.round(dur % 60000 / 1000) + 's');
+  row('Outcome', outcome); row('Recording', ep.recording_scope); row('Model', models.join(', ')); row('Robot', robot); row('Setting', [env.domain, sim].filter(Boolean).join(' · '));
+  row('License', ep.rights && ep.rights.license !== 'NOASSERTION' ? ep.rights.license : null);
+  left.appendChild(dl);
+
+  let cur = -1, shownEvent = -1, pick = 0, shownPre = false;
+  const firstImg = IM.findIndex(a => a.length);
+  function showStage(j, which, pre) {
+    if (j === shownEvent && which === pick && pre === shownPre) return; shownEvent = j; pick = which; shownPre = pre;
+    stage.textContent = ''; strip.textContent = '';
+    if (j < 0) { stage.appendChild(el('span', 'none', 'No image yet')); cap.textContent = ''; return; }
+    const list = IM[j], b = list[which] || list[0], im = el('img'); im.alt = 'Observation ' + (b.sensor_id || '') + ' at ' + (E[j].event_id || j);
+    blobUrl(b).then(u => { if (shownEvent === j && pick === which) im.src = u; }, () => {}); stage.appendChild(im);
+    cap.textContent = [b.sensor_id, (pre ? 'first image, from ' : 'from ') + (E[j].event_id || 'event ' + j), list.length > 1 ? (which + 1) + ' of ' + list.length : ''].filter(Boolean).join(' · ');
+    if (list.length > 1) list.forEach((x, n) => { const bt = el('button'); bt.type = 'button'; bt.setAttribute('aria-pressed', n === which ? 'true' : 'false'); bt.title = x.sensor_id || 'image ' + (n + 1); const t = el('img'); t.alt = bt.title; blobUrl(x).then(u => { t.src = u; }, () => {}); bt.appendChild(t); bt.addEventListener('click', () => showStage(j, n, pre)); strip.appendChild(bt); });
+  }
+  const nodes = [];
+  function setCur(i, which) {
+    if (i === cur && which == null) return;
+    if (nodes[cur]) nodes[cur].classList.remove('cur'); cur = i; if (nodes[i]) nodes[i].classList.add('cur');
+    showStage(lastImg[i] >= 0 ? lastImg[i] : firstImg, which || 0, lastImg[i] < 0);
+  }
+
+  // middle: the trajectory, rendered in pieces
+  function longText(s, cls, limit) {
+    const wrap = el('div', 'blk'), t = el('div', 'txt ' + (cls || '')); wrap.appendChild(t);
+    if (s.length <= limit) { t.textContent = s; return wrap; }
+    t.textContent = s.slice(0, limit) + '…';
+    const b = el('button', 'more', 'Show all ' + fmt(s.length) + ' characters'); b.type = 'button';
+    b.addEventListener('click', ev => { ev.stopPropagation(); t.textContent = s; b.remove(); }); wrap.appendChild(b); return wrap;
+  }
+  function eventNode(i) {
+    const e = E[i], li = el('li', 'ev'), who = el('div', 'who ' + (e.role || ''), e.role === 'tool' && callName[e.tool_call_id] ? 'Tool' : (e.role || 'event'));
+    const sub = [e.event_id, e.role === 'tool' ? callName[e.tool_call_id] : '', e.execution_status, e.t_ms != null && t0 != null ? clock(e.t_ms) : ''].filter(Boolean).join(' · ');
+    if (sub) who.appendChild(el('small', '', sub));
+    const body = el('div', 'blk'); li.append(who, body);
+    const th = el('div', 'thumbs');
+    for (const b of e.content || []) {
+      if (!b || typeof b !== 'object') continue;
+      if (b.type === 'image') continue;
+      const s = typeof b.text === 'string' ? b.text : (b.data != null ? JSON.stringify(b.data, null, 1) : '');
+      if (!s) continue;
+      body.appendChild(longText(s, b.type === 'rationale' ? 'why' : (e.role === 'assistant' || e.role === 'user' ? '' : 'mono'), e.role === 'assistant' ? 1600 : 700));
+    }
+    for (const c of e.tool_calls || []) {
+      const f = c.function || c, box = el('div', 'call'); box.appendChild(el('b', '', f.name || 'tool call'));
+      let a = f.arguments, s;
+      if (a && typeof a === 'object') { const ks = Object.keys(a); s = ks.length === 1 && typeof a[ks[0]] === 'string' ? a[ks[0]] : JSON.stringify(a, null, 1); } else s = String(a == null ? '' : a);
+      if (s) { const lt = longText(s, 'mono', 900); lt.style.padding = '8px 10px'; box.appendChild(lt); }
+      body.appendChild(box);
+    }
+    IM[i].forEach((b, n) => { const f = el('figure'), im = el('img'); im.alt = b.sensor_id || 'image'; im._b = b; lazy.observe(im); im.addEventListener('click', ev => { ev.stopPropagation(); setCur(i, n); }); f.append(im, el('figcaption', '', b.sensor_id || 'image ' + (n + 1))); th.appendChild(f); });
+    if (th.children.length) body.appendChild(th);
+    li.addEventListener('click', () => { if (!String(getSelection())) setCur(i); });
+    spy.observe(li); li._i = i; return li;
+  }
+  const visible = new Set(); let locked = 0;
+  const spy = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? visible.add(x.target._i) : visible.delete(x.target._i)); if (visible.size && Date.now() > locked) setCur(Math.min(...visible)); }, { rootMargin: '-70px 0px -55% 0px' });
+  const ol = el('ol', 'events'), sent = el('div', 'sentinel'); mid.append(ol, sent);
+  function renderTo(n) { n = Math.min(n, E.length); while (nodes.length < n) { const nd = eventNode(nodes.length); nodes.push(nd); ol.appendChild(nd); } sent.textContent = nodes.length < E.length ? 'Showing ' + fmt(nodes.length) + ' of ' + fmt(E.length) + ' events' : fmt(E.length) + ' events'; }
+  new IntersectionObserver(es => { if (es[0].isIntersecting) renderTo(nodes.length + 40); }, { rootMargin: '900px' }).observe(sent);
+  renderTo(40); setCur(0);
+  function jump(i) { renderTo(i + 20); locked = Date.now() + 900; nodes[i].scrollIntoView({ block: 'start' }); window.scrollBy(0, -76); setCur(i); }
+
+  // right: per-turn charts over the assistant turns
+  const A = []; E.forEach((e, i) => { if (e.role === 'assistant') A.push(i); });
+  function chart(titleText, vals, total) {
+    if (!vals.some(v => v > 0)) return;
+    const c = el('div', 'chart card'), h = el('h2'); h.append(titleText, el('b', '', total)); c.appendChild(h);
+    const bins = Math.min(vals.length, 90), per = vals.length / bins, agg = Array.from({ length: bins }, (_, b) => { let s = 0; for (let j = Math.floor(b * per); j < Math.floor((b + 1) * per); j++) s += vals[j] || 0; return s; });
+    const mx = Math.max(...agg), NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + bins + ' 40'); svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', titleText + ' per assistant turn');
+    agg.forEach((v, b) => { if (!v) return; const r = document.createElementNS(NS, 'rect'), hgt = Math.max(1, v / mx * 40); r.setAttribute('x', b + .1); r.setAttribute('width', .8); r.setAttribute('y', 40 - hgt); r.setAttribute('height', hgt); const tt = document.createElementNS(NS, 'title'); tt.textContent = 'Turn ' + (Math.floor(b * per) + 1) + ': ' + fmt(Math.round(v)); r.appendChild(tt); r.addEventListener('click', () => jump(A[Math.floor(b * per)])); svg.appendChild(r); });
+    const ax = el('div', 'axis'); ax.append(el('span', '', 'Turn 1'), el('span', '', String(vals.length)));
+    c.append(svg, ax); right.appendChild(c);
+  }
+  const span = (n) => (A[n + 1] != null ? A[n + 1] : E.length);
+  const calls = A.map(i => (E[i].tool_calls || []).length);
+  const out = A.map(i => (E[i].content || []).reduce((s, b) => s + (b && typeof b.text === 'string' ? b.text.length : 0), 0) + (E[i].tool_calls || []).reduce((s, c) => s + JSON.stringify((c.function || c).arguments || '').length, 0));
+  const imgs = A.map((i, n) => { let s = 0; for (let j = i; j < span(n); j++) s += IM[j].length; return s; });
+  const secs = A.map((i, n) => { const a = E[i].t_ms, b = A[n + 1] != null ? E[A[n + 1]].t_ms : null; return a != null && b != null && b > a ? (b - a) / 1000 : 0; });
+  chart('Tool calls', calls, fmt(nCalls) + ' total');
+  chart('Output size', out, fmt(out.reduce((a, b) => a + b, 0)) + ' chars');
+  chart('Images returned', imgs, fmt(nImg) + ' total');
+  chart('Seconds per turn', secs, dur != null ? Math.round(dur / 1000) + ' s recorded' : '');
+  document.title = title.slice(0, 60) + ' · Examples · Open Agentic Robotics';
+}
+
+(async () => {
+  try { const s = Q.get('source'), e = Q.get('episode'); if (s && e) await traceView(s, e); else await listView(); }
+  catch (err) { status('Could not load this from Hugging Face. ' + (err && err.message ? err.message : err), true); }
+})();
+</script>
+</body>
+</html>
