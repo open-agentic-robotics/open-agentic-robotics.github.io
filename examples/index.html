@@ -41,15 +41,14 @@ code,pre,.mono{font-family:var(--mono)}
 .status.err{color:var(--ink)}
 /* dataset list */
 .list{padding:44px 0 80px}
-.list h1{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15}
-.list>p{color:var(--muted);margin:12px 0 28px;max-width:66ch}
+.list h1{font-size:clamp(1.7rem,3.4vw,2.4rem);line-height:1.15;margin-bottom:24px}
 .ds{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-top:10px;overflow:hidden}
 .ds summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;padding:14px 18px;cursor:pointer;list-style:none}
 .ds summary::-webkit-details-marker{display:none}
 .ds summary::before{content:"+";font:500 15px/1 var(--mono);color:var(--accent);width:10px}
 .ds[open] summary::before{content:"−"}
-.ds .name{font:500 15px/1.4 var(--mono)}
-.ds .meta{font-size:.86rem;color:var(--muted)}
+.ds .name{font:600 16px/1.4 var(--body);color:var(--ink)}
+.ds .meta{font:400 13px/1.4 var(--mono);color:var(--muted)}
 .ds .n{margin-left:auto;font:400 13px/1.4 var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
 .ds .body{border-top:1px solid var(--line);padding:6px 18px 12px}
 .ds .body p{font:400 13px/1.5 var(--mono);color:var(--muted);padding:10px 0}
@@ -71,13 +70,18 @@ code,pre,.mono{font-family:var(--mono)}
 .trace{display:grid;grid-template-columns:380px minmax(0,1fr) 250px;gap:20px;align-items:start;padding-bottom:80px}
 .left,.right{position:sticky;top:72px;max-height:calc(100vh - 88px);overflow-y:auto;display:grid;gap:12px;align-content:start}
 .stage{position:relative;background:var(--stage);border-radius:8px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
-.stage img{max-width:100%;max-height:100%;display:block}
 .stage .none{color:#8E9AB5;font:400 13px/1.4 var(--mono)}
 .cap{font:400 12px/1.4 var(--mono);color:var(--muted)}
 .strip{display:flex;flex-wrap:wrap;gap:6px}
 .strip button{padding:0;border:2px solid transparent;border-radius:5px;background:var(--stage);cursor:pointer;line-height:0}
 .strip button[aria-pressed="true"]{border-color:var(--accent)}
-.strip img{width:66px;height:50px;object-fit:cover;border-radius:3px}
+.ph{display:grid;place-items:center;font:400 11px/1.4 var(--mono);color:var(--muted);background:var(--line);overflow:hidden}
+.ph.ok{background:none}
+.ph img{display:block}
+.strip .ph{width:66px;height:50px;border-radius:3px;font-size:9px}
+.strip .ph img{width:66px;height:50px;object-fit:cover}
+.stage .ph{width:100%;height:100%;background:none;color:#8E9AB5;font-size:13px}
+.stage .ph img{max-width:100%;max-height:100%}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
 .metrics{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 14px;font-size:.86rem}
 .metrics dt{color:var(--muted)}
@@ -99,7 +103,8 @@ code,pre,.mono{font-family:var(--mono)}
 .more{font:500 12px/1 var(--mono);color:var(--accent);background:none;border:0;padding:4px 0;cursor:pointer;justify-self:start}
 .thumbs{display:flex;flex-wrap:wrap;gap:8px}
 .thumbs figure{margin:0}
-.thumbs img{display:block;width:150px;height:112px;object-fit:cover;border-radius:5px;background:var(--line);cursor:zoom-in}
+.thumbs .ph{width:150px;height:112px;border-radius:5px;cursor:zoom-in}
+.thumbs .ph img{width:150px;height:112px;object-fit:cover}
 .thumbs figcaption{font:400 11px/1.5 var(--mono);color:var(--muted)}
 .sentinel{padding:16px;text-align:center;font:400 12px/1.4 var(--mono);color:var(--muted)}
 .chart h2{font:500 12px/1.4 var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:8px}
@@ -167,6 +172,9 @@ async function readLines(path, want, onProgress) {
   try { ctl.abort(); } catch (e) {}
   return out;
 }
+const NAMES = { 'agent-as-policy-sim': 'Agent-as-Policy Sim', 'agent-as-policy-yam': 'Agent-as-Policy YAM', 'captain-libero': 'CaPtain LIBERO', 'captain-so101': 'CaPtain SO-101', ora: 'ORA', rax: 'RAX', acap: 'ACaP', agentrobocritic: 'AgentRoboCritic', guava: 'Guava' };
+// A display_name on a source in manifest.json takes priority over the names above.
+const nice = (id, s) => (s && (s.display_name || s.title)) || NAMES[id] || id.split(/[-_]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 const firstN = new Set(Array.from({ length: FIRST_N }, (_, i) => i));
 async function catalog(src) {
   const m = await readLines('sources/' + src + '/catalog.jsonl.gz', firstN);
@@ -175,25 +183,22 @@ async function catalog(src) {
 
 // ---------- dataset list ----------
 async function listView() {
-  status('Reading the dataset list from Hugging Face…');
+  status('Loading…');
   const r = await fetch(BASE + 'manifest.json'); if (!r.ok) throw new Error('manifest.json returned ' + r.status);
   const m = await r.json(); app.textContent = '';
   const box = el('div', 'list narrow'); app.appendChild(box);
   box.appendChild(el('h1', '', 'Examples'));
-  const p = el('p'); p.append('The first ' + FIRST_N + ' episodes of each dataset in ');
-  const a = el('a', '', REPO); a.href = 'https://huggingface.co/datasets/' + REPO; a.target = '_blank'; a.rel = 'noopener';
-  p.append(a, ', read directly from Hugging Face.'); box.appendChild(p);
   for (const [name, s] of Object.entries(m.sources || {})) {
     const d = el('details', 'ds'), sum = el('summary');
-    sum.appendChild(el('span', 'name', name));
+    sum.appendChild(el('span', 'name', nice(name, s)));
     const lic = s.rights && s.rights.license && s.rights.license !== 'NOASSERTION' ? s.rights.license : '';
-    sum.appendChild(el('span', 'meta', [s.upstream, lic].filter(Boolean).join(' · ')));
+    sum.appendChild(el('span', 'meta', [name, lic].filter(Boolean).join(' · ')));
     if (s.records != null) sum.appendChild(el('span', 'n', fmt(s.records) + ' episodes'));
     const body = el('div', 'body'); d.append(sum, body); box.appendChild(d);
     let loaded = false;
     d.addEventListener('toggle', async () => {
       if (!d.open || loaded) return; loaded = true;
-      body.appendChild(el('p', '', 'Reading the catalog…'));
+      body.appendChild(el('p', '', 'Loading…'));
       try {
         const rows = await catalog(name); body.textContent = '';
         const ul = el('ul', 'eps');
@@ -203,25 +208,26 @@ async function listView() {
           li.appendChild(l); ul.appendChild(li);
         });
         body.appendChild(ul);
-      } catch (e) { loaded = false; body.textContent = ''; body.appendChild(el('p', '', 'Could not read this dataset: ' + e.message)); }
+      } catch (e) { loaded = false; body.textContent = ''; body.appendChild(el('p', '', 'Could not load. ' + e.message)); }
     });
   }
 }
 
 // ---------- one episode ----------
 async function traceView(src, id) {
-  status('Reading the catalog of ' + src + '…');
-  const cat = await catalog(src);
+  status('Loading…');
+  const [cat, man] = await Promise.all([catalog(src), fetch(BASE + 'manifest.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))]);
+  const label = nice(src, man.sources && man.sources[src]);
   const k = cat.findIndex(c => c.episode_id === id);
   if (k < 0) throw new Error('This episode is not among the first ' + FIRST_N + ' of ' + src + '.');
   const c = cat[k], line = cat.slice(0, k).filter(x => x.episode_file === c.episode_file).length;
-  const got = await readLines('sources/' + src + '/' + c.episode_file, new Set([line]), net => status('Reading episode ' + (k + 1) + ' of ' + src + ' from Hugging Face: ' + (net / 1e6).toFixed(1) + ' MB'));
+  const got = await readLines('sources/' + src + '/' + c.episode_file, new Set([line]), net => status('Loading episode ' + (k + 1) + '… ' + (net / 1e6).toFixed(1) + ' MB'));
   const ep = JSON.parse(got.get(line));
   if (ep.episode_id !== id) throw new Error('The catalog and the episode file of ' + src + ' are in a different order.');
-  render(ep, src, cat, k);
+  render(ep, src, cat, k, label);
 }
 
-function render(ep, src, cat, k) {
+function render(ep, src, cat, k, label) {
   const E = ep.trajectory || [], caps = (ep.extras && ep.extras.capture_catalog) || {};
   const isImg = b => b && b.type === 'image' && b.uri && b.offset != null && b.length != null;
   // images of each event: its own image blocks, plus frames a tool result points to in the capture catalog
@@ -252,12 +258,14 @@ function render(ep, src, cat, k) {
     }));
     return cache.get(b.uri);
   }
-  const lazy = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { lazy.unobserve(x.target); blobUrl(x.target._b).then(u => { x.target.src = u; }, () => { x.target.alt = 'image could not be loaded'; }); } }), { rootMargin: '300px' });
+  function fill(d) { blobUrl(d._b).then(u => { const im = new Image(); im.alt = d._alt; im.onload = () => { d.textContent = ''; d.appendChild(im); d.classList.add('ok'); }; im.onerror = () => { d.textContent = 'Image unavailable'; }; im.src = u; }, () => { d.textContent = 'Image unavailable'; }); }
+  const lazy = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { lazy.unobserve(x.target); fill(x.target); } }), { rootMargin: '300px' });
+  function pic(b, alt, wait) { const d = el('div', 'ph', 'Loading…'); d._b = b; d._alt = alt; if (wait) lazy.observe(d); else fill(d); return d; }
 
   app.textContent = '';
   // header
   const cr = el('div', 'crumbs'); const a0 = el('a', '', 'Examples'); a0.href = href({});
-  cr.append(a0, el('span', '', '/'), el('span', '', src), el('span', '', '/'), el('span', '', 'Episode ' + (k + 1) + ' of ' + cat.length));
+  cr.append(a0, el('span', '', '/'), el('span', '', label), el('span', '', '/'), el('span', '', 'Episode ' + (k + 1) + ' of ' + cat.length));
   const nv = el('span', 'nav');
   if (k > 0) { const p = el('a', '', '← Previous'); p.href = href({ source: src, episode: cat[k - 1].episode_id }); nv.appendChild(p); }
   if (k < cat.length - 1) { const n = el('a', '', 'Next →'); n.href = href({ source: src, episode: cat[k + 1].episode_id }); nv.appendChild(n); }
@@ -297,10 +305,10 @@ function render(ep, src, cat, k) {
     if (j === shownEvent && which === pick && pre === shownPre) return; shownEvent = j; pick = which; shownPre = pre;
     stage.textContent = ''; strip.textContent = '';
     if (j < 0) { stage.appendChild(el('span', 'none', 'No image yet')); cap.textContent = ''; return; }
-    const list = IM[j], b = list[which] || list[0], im = el('img'); im.alt = 'Observation ' + (b.sensor_id || '') + ' at ' + (E[j].event_id || j);
-    blobUrl(b).then(u => { if (shownEvent === j && pick === which) im.src = u; }, () => {}); stage.appendChild(im);
+    const list = IM[j], b = list[which] || list[0];
+    stage.appendChild(pic(b, 'Observation ' + (b.sensor_id || '') + ' at ' + (E[j].event_id || j)));
     cap.textContent = [b.sensor_id, (pre ? 'first image, from ' : 'from ') + (E[j].event_id || 'event ' + j), list.length > 1 ? (which + 1) + ' of ' + list.length : ''].filter(Boolean).join(' · ');
-    if (list.length > 1) list.forEach((x, n) => { const bt = el('button'); bt.type = 'button'; bt.setAttribute('aria-pressed', n === which ? 'true' : 'false'); bt.title = x.sensor_id || 'image ' + (n + 1); const t = el('img'); t.alt = bt.title; blobUrl(x).then(u => { t.src = u; }, () => {}); bt.appendChild(t); bt.addEventListener('click', () => showStage(j, n, pre)); strip.appendChild(bt); });
+    if (list.length > 1) list.forEach((x, n) => { const bt = el('button'); bt.type = 'button'; bt.setAttribute('aria-pressed', n === which ? 'true' : 'false'); bt.title = x.sensor_id || 'image ' + (n + 1); bt.appendChild(pic(x, bt.title)); bt.addEventListener('click', () => showStage(j, n, pre)); strip.appendChild(bt); });
   }
   const nodes = [];
   function setCur(i, which) {
@@ -337,7 +345,7 @@ function render(ep, src, cat, k) {
       if (s) { const lt = longText(s, 'mono', 900); lt.style.padding = '8px 10px'; box.appendChild(lt); }
       body.appendChild(box);
     }
-    IM[i].forEach((b, n) => { const f = el('figure'), im = el('img'); im.alt = b.sensor_id || 'image'; im._b = b; lazy.observe(im); im.addEventListener('click', ev => { ev.stopPropagation(); setCur(i, n); }); f.append(im, el('figcaption', '', b.sensor_id || 'image ' + (n + 1))); th.appendChild(f); });
+    IM[i].forEach((b, n) => { const f = el('figure'), im = pic(b, b.sensor_id || 'image', true); im.addEventListener('click', ev => { ev.stopPropagation(); setCur(i, n); }); f.append(im, el('figcaption', '', b.sensor_id || 'image ' + (n + 1))); th.appendChild(f); });
     if (th.children.length) body.appendChild(th);
     li.addEventListener('click', () => { if (!String(getSelection())) setCur(i); });
     spy.observe(li); li._i = i; return li;
@@ -375,7 +383,7 @@ function render(ep, src, cat, k) {
 
 (async () => {
   try { const s = Q.get('source'), e = Q.get('episode'); if (s && e) await traceView(s, e); else await listView(); }
-  catch (err) { status('Could not load this from Hugging Face. ' + (err && err.message ? err.message : err), true); }
+  catch (err) { status('Could not load. ' + (err && err.message ? err.message : err), true); }
 })();
 </script>
 </body>
