@@ -238,16 +238,42 @@ code,pre,.mono{font-family:var(--mono)}
 
 <style>
 .mail{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+.members{display:grid;gap:10px;max-width:66ch}
+.sec ul.orgs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0;font:400 13.5px/1.5 var(--body);color:var(--muted)}
+.orgs li:not(:last-child)::after{content:"\00b7";margin:0 8px;color:var(--muted);opacity:.55}
+.orgs img{display:block;height:22px;width:auto}
 </style>
 <section class="sec" id="contribute">
   <div class="wrap">
-    <div class="sec-label">Contributing guide</div>
+    <div class="sec-label">Contribute</div>
     <div class="sec-body">
       <h2>Call for data</h2>
       <p>We are collecting trajectories from LLM-based agents that control robots through low-level interfaces such as poses, joint targets, waypoints, or motion code, instead of high-level primitives.</p>
       <p>We prioritize real-world data and successful trajectories. Simulation rollouts, failures, and recoveries are also welcome. We value diverse runs across embodiments, tasks, environments, control interfaces, and models, regardless of dataset size.</p>
       <h3>How to submit</h3>
       <p>Fill in the <a href="https://forms.gle/KFrzYd2ZsSHVAXEB9" target="_blank" rel="noopener">submission form</a>, or email <a class="mail" href="mailto:yiyangd@cs.cmu.edu">yiyangd@cs.cmu.edu</a>. Send a dataset link or one representative episode with its media. Native logs are welcome.</p>
+      <h3>Contributing institutions</h3>
+      <div class="members">
+        <ul class="orgs">
+          <li>ACE Robotics</li>
+          <li>Amazon</li>
+          <li>Carnegie Mellon University</li>
+          <li>The Chinese University of Hong Kong</li>
+          <li>Harvard University</li>
+          <li>MIT</li>
+          <li>Nanyang Technological University</li>
+          <li>Northwestern University</li>
+          <li>Robocurve</li>
+          <li>RobotEra</li>
+          <li>Stanford University</li>
+          <li>Tsinghua University</li>
+          <li>UC Berkeley</li>
+          <li>University of Maryland</li>
+          <li>University of Notre Dame</li>
+          <li>University of Pennsylvania</li>
+          <li>and more</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
