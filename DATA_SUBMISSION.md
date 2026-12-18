@@ -10,7 +10,7 @@ We are collecting agent trajectories from LLM-based agents controlling robots vi
 
 ## How to submit
 
-Contact us at `yiyangd@cs.cmu.edu` or fill in [this form](https://forms.gle/KFrzYd2ZsSHVAXEB9). Send a dataset link or one representative episode with its media. Native logs are welcome.
+Contact us at `yiyangd@cs.cmu.edu` or fill in [this form](https://forms.gle/KFrzYd2ZsSHVAXEB9). Send a dataset link or one representative episode with its media.
 
 ## Data format
 
