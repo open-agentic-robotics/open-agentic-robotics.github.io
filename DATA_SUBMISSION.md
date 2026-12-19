@@ -37,7 +37,7 @@ If you prefer to format your data directly, store one episode per JSON object, e
 
 ## Example
 
-In this scripted illustration, a Franka Research 3 closes its gripper around a mug, reads the finger separation after contact, and commands a 5 cm lift. The model name and outcome are illustrative. The image paths assume the episode file sits beside the [example's `media` directory](outputs/franka-mug-example/media/).
+A Franka Research 3 closes its gripper around a mug, reads the finger separation after contact, and commands a 5 cm lift.
 
 ```json
 {
@@ -155,7 +155,7 @@ In this scripted illustration, a Franka Research 3 closes its gripper around a m
   },
   "rights": {"license": "NOASSERTION"},
   "annotations": [],
-  "tags": ["illustrative_example"],
+  "tags": [],
   "extras": {}
 }
 ```

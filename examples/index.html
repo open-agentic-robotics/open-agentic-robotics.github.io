@@ -317,7 +317,7 @@ function render(ep, src, cat, k, label) {
     if (j < 0) { stage.appendChild(el('span', 'none', 'No image yet')); cap.textContent = ''; return; }
     const list = IM[j], b = list[which] || list[0];
     stage.appendChild(pic(b, 'Observation ' + (b.sensor_id || '') + ' at ' + (E[j].event_id || j)));
-    cap.textContent = [b.sensor_id, (pre ? 'first image, from ' : 'from ') + (E[j].event_id || 'event ' + j), list.length > 1 ? (which + 1) + ' of ' + list.length : ''].filter(Boolean).join(' · ');
+    cap.textContent = [b.sensor_id, 'from ' + (E[j].event_id || 'event ' + j), list.length > 1 ? (which + 1) + ' of ' + list.length : ''].filter(Boolean).join(' · ');
     if (list.length > 1) list.forEach((x, n) => { const bt = el('button'); bt.type = 'button'; bt.setAttribute('aria-pressed', n === which ? 'true' : 'false'); bt.title = x.sensor_id || 'image ' + (n + 1); bt.appendChild(pic(x, bt.title)); bt.addEventListener('click', () => showStage(j, n, pre)); strip.appendChild(bt); });
   }
   // larger view of one image, opened by clicking a thumbnail or the image on the left
