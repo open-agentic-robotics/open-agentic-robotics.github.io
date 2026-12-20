@@ -198,7 +198,8 @@ async function listView() {
   const m = await r.json(); app.textContent = '';
   const box = el('div', 'list narrow'); app.appendChild(box);
   box.appendChild(el('h1', '', 'Examples'));
-  for (const [name, s] of Object.entries(m.sources || {})) {
+  const sources = Object.entries(m.sources || {}).sort((a, b) => nice(a[0], a[1]).localeCompare(nice(b[0], b[1]), 'en', { sensitivity: 'base' }));
+  for (const [name, s] of sources) {
     const d = el('details', 'ds'), sum = el('summary');
     sum.appendChild(el('span', 'name', nice(name, s)));
     const lic = s.rights && s.rights.license && s.rights.license !== 'NOASSERTION' ? s.rights.license : '';
