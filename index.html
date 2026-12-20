@@ -62,6 +62,7 @@ code,pre,.mono{font-family:var(--mono)}
       <a href="#contribute">Contribute</a>
       <a href="#format">Data format</a>
       <a href="#example">Example</a>
+      <a href="#citation">Citation</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -428,6 +429,51 @@ code,pre,.mono{font-family:var(--mono)}
     </div>
   </div>
 </section>
+
+<style>
+#bibtex{white-space:pre-wrap;overflow-wrap:anywhere}
+#copy-bibtex{margin-left:auto;background:transparent;color:var(--p-ink);font:inherit;border:1px solid var(--p-muted);border-radius:5px;padding:5px 10px;cursor:pointer}
+#copy-bibtex:hover{background:var(--p-line)}
+#copy-bibtex:focus-visible{outline-color:var(--p-asst)}
+</style>
+<section class="sec" id="citation" aria-labelledby="citation-label">
+  <div class="wrap">
+    <div class="sec-label" id="citation-label">Citation</div>
+    <div class="sec-body">
+      <p>If you use Open Agentic Robotics (OAR) in your research, please cite the dataset.</p>
+      <div class="code">
+        <div class="code-head">
+          <span>BibTeX</span>
+          <button type="button" id="copy-bibtex" aria-live="polite" hidden>Copy BibTeX</button>
+        </div>
+<pre id="bibtex">@misc{oar2026,
+  title  = {{Open Agentic Robotics (OAR)}},
+  author = {{Open Agentic Robotics Community}},
+  year   = {2026},
+  url    = {https://open-agentic-robotics.github.io/}
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var button=document.getElementById('copy-bibtex'),entry=document.getElementById('bibtex'),timer;
+  if(!navigator.clipboard || !navigator.clipboard.writeText)return;
+  button.hidden=false;
+  button.addEventListener('click',async function(){
+    clearTimeout(timer);
+    try{
+      await navigator.clipboard.writeText(entry.textContent);
+      button.textContent='Copied';
+    }catch(error){
+      window.getSelection().selectAllChildren(entry);
+      button.textContent='Selected for copying';
+    }
+    timer=setTimeout(function(){button.textContent='Copy BibTeX'},2500);
+  });
+})();
+</script>
 
 <style>
 .contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
