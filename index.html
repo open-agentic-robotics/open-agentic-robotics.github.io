@@ -127,11 +127,11 @@ code,pre,.mono{font-family:var(--mono)}
       <p class="lede">An open, community-built data collection of agent trajectories<br> for training multimodal LLMs as robot use agents.</p>
       <div class="cta">
         <a class="btn" href="#contribute">Join the collection</a>
-        <a class="btn ghost" href="https://huggingface.co/datasets/open-agentic-robotics/OpenAgenticRobotics-v0.1" target="_blank" rel="noopener" aria-label="Dataset v0.1 on Hugging Face"><span aria-hidden="true" style="font-size:1.25em;line-height:1;margin-right:8px">🤗</span>Dataset v0.1</a>
+        <a class="btn ghost" href="https://huggingface.co/datasets/open-agentic-robotics/OpenAgenticRobotics" target="_blank" rel="noopener" aria-label="Dataset on Hugging Face"><span aria-hidden="true" style="font-size:1.25em;line-height:1;margin-right:8px">🤗</span>Dataset</a>
         <a class="btn ghost" href="examples/">View examples</a>
       </div>
     </div>
-    <div class="player" id="player" aria-label="Episodes from the v0.1 preview: camera frames beside the model's tool calls">
+    <div class="player" id="player" aria-label="Episodes from the OAR dataset with camera frames beside the model's tool calls">
       <div class="p-tabs" role="tablist" aria-label="Episode"><button type="button" role="tab" aria-selected="true">YAM arm, real world</button><button type="button" role="tab" aria-selected="false">Franka, real world</button><button type="button" role="tab" aria-selected="false">LIBERO simulation</button></div>
       <div class="p-body">
         <div class="p-stage"><img class="p-main" src="media/hero/yam/6e597b0d.jpg" alt="Main camera frame at the current step"><img class="p-inset" src="media/hero/yam/39f067f3s.jpg" alt="Wrist camera frame at the current step"></div>
@@ -181,7 +181,7 @@ code,pre,.mono{font-family:var(--mono)}
         <div><dt>Interfaces</dt><dd>Poses, joint targets, waypoints, and motion code.</dd></div>
         <div><dt>Outcomes</dt><dd>Successes, failures, and recoveries.</dd></div>
       </dl>
-      <h3><a href="https://huggingface.co/datasets/open-agentic-robotics/OpenAgenticRobotics-v0.1" target="_blank" rel="noopener" style="color:inherit;text-decoration-thickness:1px">Data collection v0.1 preview</a></h3>
+      <h3><a href="https://huggingface.co/datasets/open-agentic-robotics/OpenAgenticRobotics" target="_blank" rel="noopener" style="color:inherit;text-decoration-thickness:1px">Data collection preview</a></h3>
       <style>
       .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}
       .gal figure{margin:0}
@@ -203,7 +203,7 @@ code,pre,.mono{font-family:var(--mono)}
         <figure><img src="media/gallery/sim.jpg" alt="LIBERO simulation" loading="lazy"><figcaption><a href="https://huggingface.co/datasets/Agent-as-Policy/agent-as-policy-sim" target="_blank" rel="noopener">Agent-as-Policy Sim</a></figcaption></figure>
         <figure><img src="media/gallery/ora.jpg" alt="LIBERO-Pro simulation" loading="lazy"><figcaption><a href="https://huggingface.co/datasets/FastRUA/ora-traces" target="_blank" rel="noopener">ORA</a></figcaption></figure>
       </div>
-      <p>The current <a href="https://huggingface.co/datasets/open-agentic-robotics/OpenAgenticRobotics-v0.1" target="_blank" rel="noopener">v0.1 preview</a> brings together 46,893 trajectory records from 12 datasets, covering 2,421,782 agent turns with tool calls. The collection is growing, and we look forward to your contribution!</p>
+      <p>The current <a href="https://huggingface.co/datasets/open-agentic-robotics/OpenAgenticRobotics" target="_blank" rel="noopener">dataset</a> brings together 46,893 trajectory records from 12 datasets, covering 2,421,782 agent turns with tool calls. The collection is growing, and we look forward to your contribution!</p>
     </div>
   </div>
 </section>
@@ -290,7 +290,7 @@ code,pre,.mono{font-family:var(--mono)}
       <h2>A unified data format for agentic robotics trajectories</h2>
       <p><a id="dl-md" href="DATA_SUBMISSION.md" download>Download data format instructions</a></p>
       <p><strong>Make it easy to construct an LLM training sample from each recorded trajectory.</strong> Preserve the model's actual response and as much of its input as the log captured. Exact requests are ideal. If part of the prompt, history, or observation is missing, identify the gap.</p>
-      <h3>OAR v0.1 fields</h3>
+      <h3>OAR format fields (v0.1)</h3>
       <p>Store one episode per JSON object, either in its own file or on one line of a JSONL file.</p>
       <dl class="kv">
         <div><dt><code>format</code><br><code>format_version</code><br><code>episode_id</code></dt><dd>Use <code>"OAR"</code>, <code>"0.1.0"</code>, and a unique, stable episode ID.</dd></div>
@@ -338,7 +338,7 @@ code,pre,.mono{font-family:var(--mono)}
   <div class="wrap">
     <div class="sec-label">Example</div>
     <div class="sec-body">
-      <p>Five events from a real Franka session in the v0.1 preview. The model asks for camera frames, reads them, and commands the arm down to grasp height over a banana.</p>
+      <p>Five events from a real Franka session in the OAR dataset. The model asks for camera frames, reads them, and commands the arm down to grasp height over a banana.</p>
       <div class="exfig">
         <div class="exrow"><div class="lab">Model input</div><div class="exev">
           <div class="ev1"><span>e307</span><span class="ra">assistant</span><div>mcp__robot__franka_observe({"cameras": ["left", "right", "wrist"], "project": [[0.531, 0.24, 0.115]]})</div></div>
