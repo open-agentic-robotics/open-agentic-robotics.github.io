@@ -182,7 +182,7 @@ async function readLines(path, want, onProgress) {
   try { ctl.abort(); } catch (e) {}
   return out;
 }
-const NAMES = { 'agent-as-policy-sim': 'Agent-as-Policy Sim', 'agent-as-policy-yam': 'Agent-as-Policy YAM', 'captain-libero': 'CaPtain LIBERO', 'captain-so101': 'CaPtain SO-101', ora: 'ORA', rax: 'RAX', acap: 'ACaP', agentrobocritic: 'AgentRoboCritic', guava: 'Guava', robocurve: 'Robocurve', efe: 'Embodied-First-Exam', ep100: 'Embodied Playground EP-100' };
+const NAMES = { 'agent-as-policy-sim': 'Agent-as-Policy Sim', 'agent-as-policy-yam': 'Agent-as-Policy YAM', 'captain-libero': 'CaPtain LIBERO', 'captain-so101': 'CaPtain SO-101', ora: 'ORA', rax: 'RAX', acap: 'ACaP', agentrobocritic: 'AgentRoboCritic', guava: 'Guava', robocurve: 'Robocurve', efe: 'Embodied-First-Exam', ep100: 'Embodied Playground EP-100', 'pear-real': 'PEAR (Real Robot)' };
 // A display_name on a source in manifest.json takes priority over the names above.
 const nice = (id, s) => (s && (s.display_name || s.title)) || NAMES[id] || id.split(/[-_]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 const firstN = new Set(Array.from({ length: FIRST_N }, (_, i) => i));
@@ -349,6 +349,7 @@ function render(ep, src, cat, k, label) {
     const b = el('button', 'more', 'Show all ' + fmt(s.length) + ' characters'); b.type = 'button';
     b.addEventListener('click', ev => { ev.stopPropagation(); t.textContent = s; b.remove(); }); wrap.appendChild(b); return wrap;
   }
+  const isThink = b => !!b && (b.type === 'rationale' || b.type === 'thinking' || b.type === 'reasoning') && typeof b.text === 'string';
   function eventNode(i) {
     const e = E[i], li = el('li', 'ev'), who = el('div', 'who ' + (e.role || ''), e.role === 'tool' && callName[e.tool_call_id] ? 'Tool' : (e.role || 'event'));
     const sub = [e.event_id, e.role === 'tool' ? callName[e.tool_call_id] : '', e.execution_status, e.t_ms != null && t0 != null ? clock(e.t_ms) : ''].filter(Boolean).join(' · ');
@@ -360,7 +361,7 @@ function render(ep, src, cat, k, label) {
       if (b.type === 'image') continue;
       const s = typeof b.text === 'string' ? b.text : (b.data != null ? JSON.stringify(b.data, null, 1) : '');
       if (!s) continue;
-      body.appendChild(longText(s, b.type === 'rationale' ? 'why' : (e.role === 'assistant' || e.role === 'user' ? '' : 'mono'), e.role === 'assistant' ? 1600 : 700));
+      body.appendChild(longText(s, isThink(b) ? 'why' : (e.role === 'assistant' || e.role === 'user' ? '' : 'mono'), e.role === 'assistant' ? 1600 : 700));
     }
     for (const c of e.tool_calls || []) {
       const f = c.function || c, box = el('div', 'call'); box.appendChild(el('b', '', f.name || 'tool call'));
@@ -396,11 +397,13 @@ function render(ep, src, cat, k, label) {
   }
   const span = (n) => (A[n + 1] != null ? A[n + 1] : E.length);
   const calls = A.map(i => (E[i].tool_calls || []).length);
-  const out = A.map(i => (E[i].content || []).reduce((s, b) => s + (b && typeof b.text === 'string' ? b.text.length : 0), 0) + (E[i].tool_calls || []).reduce((s, c) => s + JSON.stringify((c.function || c).arguments || '').length, 0));
+  const think = A.map(i => (E[i].content || []).reduce((s, b) => s + (isThink(b) ? b.text.length : 0), 0));
+  const out = A.map(i => (E[i].content || []).reduce((s, b) => s + (b && typeof b.text === 'string' && !isThink(b) ? b.text.length : 0), 0) + (E[i].tool_calls || []).reduce((s, c) => s + JSON.stringify((c.function || c).arguments || '').length, 0));
   const imgs = A.map((i, n) => { let s = 0; for (let j = i; j < span(n); j++) s += IM[j].length; return s; });
   const secs = A.map((i, n) => { const a = E[i].t_ms, b = A[n + 1] != null ? E[A[n + 1]].t_ms : null; return a != null && b != null && b > a ? (b - a) / 1000 : 0; });
   chart('Tool calls', calls, fmt(nCalls) + ' total');
   chart('Output size', out, fmt(out.reduce((a, b) => a + b, 0)) + ' chars');
+  chart('Thinking length', think, fmt(think.reduce((a, b) => a + b, 0)) + ' chars');
   chart('Images returned', imgs, fmt(nImg) + ' total');
   chart('Seconds per turn', secs, dur != null ? fmt(Math.round(dur / 1000)) + ' s total' : '');
   document.title = title.slice(0, 60) + ' · Examples · Open Agentic Robotics';
