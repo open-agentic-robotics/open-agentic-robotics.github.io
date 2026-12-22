@@ -153,6 +153,10 @@ code,pre,.mono{font-family:var(--mono)}
 .sec-body>p,.sec-body>ul,.sec-body>h3{max-width:66ch}
 .sec h2{font-size:clamp(1.55rem,2.8vw,2.1rem);line-height:1.18;letter-spacing:-.01em;max-width:26ch}
 .sec h3{font-size:1.15rem;line-height:1.3;margin-top:14px}
+.submit-heading{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:14px}
+.submit-heading h3{margin:0}
+.submit-heading .btn{gap:8px;padding:8px 14px;min-height:44px;height:auto;font-size:14px;line-height:1.3;text-align:center}
+.submit-heading svg{flex:none}
 .sec ul{margin:0;padding-left:1.15em;display:grid;gap:8px}
 .sec code{font-size:.88em;background:var(--tint);border-radius:4px;padding:1px 5px}
 .kv{margin:0;border-top:1px solid var(--line)}
@@ -255,7 +259,13 @@ code,pre,.mono{font-family:var(--mono)}
       <h2>Call for data</h2>
       <p>We are collecting trajectories from LLM-based agents that control robots through low-level interfaces such as poses, joint targets, waypoints, or motion code, instead of high-level primitives.</p>
       <p>We prioritize real-world data and successful trajectories. Simulation rollouts, failures, and recoveries are also welcome. We value diverse runs across embodiments, tasks, environments, control interfaces, and models, regardless of dataset size.</p>
-      <h3>How to submit</h3>
+      <div class="submit-heading">
+        <h3>How to submit</h3>
+        <a class="btn ghost" href="DATA_SUBMISSION.md" download>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+          Download formatting instructions
+        </a>
+      </div>
       <p>Fill in the <a href="https://forms.gle/KFrzYd2ZsSHVAXEB9" target="_blank" rel="noopener">submission form</a>, or email <a class="mail" href="mailto:yiyangd@cs.cmu.edu">yiyangd@cs.cmu.edu</a>. Send a dataset link or one representative episode with its media.</p>
       <h3>Contributing institutions</h3>
       <div class="members">
