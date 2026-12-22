@@ -182,7 +182,7 @@ async function readLines(path, want, onProgress) {
   try { ctl.abort(); } catch (e) {}
   return out;
 }
-const NAMES = { 'agent-as-policy-sim': 'Agent-as-Policy Sim', 'agent-as-policy-yam': 'Agent-as-Policy YAM', 'captain-libero': 'CaPtain LIBERO', 'captain-so101': 'CaPtain SO-101', ora: 'ORA', rax: 'RAX', acap: 'ACaP', agentrobocritic: 'AgentRoboCritic', guava: 'Guava', robocurve: 'Robocurve', efe: 'Embodied-First-Exam', ep100: 'Embodied Playground EP-100', 'pear-real': 'PEAR (Real Robot)' };
+const NAMES = { 'agent-as-policy-sim': 'Agent-as-Policy Sim', 'agent-as-policy-yam': 'Agent-as-Policy YAM', 'captain-libero': 'CaPtain LIBERO', 'captain-so101': 'CaPtain SO-101', ora: 'ORA', rax: 'RAX', acap: 'ACaP', agentrobocritic: 'AgentRoboCritic', guava: 'Guava', robocurve: 'Robocurve', efe: 'Embodied-First-Exam', ep100: 'Embodied Playground EP-100', 'pear-libero': 'PEAR (LIBERO)', 'pear-real': 'PEAR (Real Robot)' };
 // A display_name on a source in manifest.json takes priority over the names above.
 const nice = (id, s) => (s && (s.display_name || s.title)) || NAMES[id] || id.split(/[-_]/).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
 const firstN = new Set(Array.from({ length: FIRST_N }, (_, i) => i));
